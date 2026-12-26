@@ -356,8 +356,7 @@ public:
     void mouseDrag(const juce::MouseEvent& e) override
     {
         const float d = (float) e.getDistanceFromDragStartY() / 80.f;
-        proc.setValue(envId(env, which), juce::jlimit(-1.f, 1.f, start + (which == juce::String("ac") ? d : -d)));
-        repaint();
+        proc.setValue(envId(env, which), juce::jlimit(-1.f, 1.f, start + (which[0] == 'a' ? d : -d)));
     }
 private:
     SpacialRunnerProcessor& proc;
