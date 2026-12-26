@@ -1,0 +1,30 @@
+name: Build SPACIAL RUNNER (VST3 x64)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --target SpacialRunner_VST3 --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item -Recurse "build/SpacialRunner_artefacts/Release/VST3/SPACIAL RUNNER.vst3" dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPACIAL-RUNNER-VST3-Win64
+          path: dist/
+          if-no-files-found: error
